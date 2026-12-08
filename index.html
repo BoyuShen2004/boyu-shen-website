@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boyu Shen — Personal Website</title>
+  <meta name="description" content="Boyu Shen is an M.S. student in Computer Science at Georgia Tech specializing in Computing Systems, with research interests in AI/ML infrastructure and agentic serving systems." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: rgba(255,255,255,.92);
+      --border: rgba(15,23,42,.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: rgba(37,99,235,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .nav-links a {
+      color: var(--text);
+      opacity: .9;
+      margin: 0 8px;
+      font-size: 15px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lang-switch {
+      display: none; /* Chinese UI temporarily disabled */
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      background: rgba(255,255,255,.85);
+    }
+    .lang-btn {
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 0 3px;
+      line-height: 1.5;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { color: var(--accent); font-weight: 700; }
+    .lang-sep { color: var(--border); user-select: none; }
+
+    /* Chinese version temporarily disabled; English only. */
+    .lang-zh { display: none !important; }
+
+    .hero {
+      position: relative;
+      min-height: 62vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url('background_image.avif');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+                  rgba(248,250,252,.42) 0%,
+                  rgba(248,250,252,.94) 88%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      width: 100%;
+      padding: 40px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .hero-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .portrait {
+      width: 160px;
+      height: 160px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,.95);
+      box-shadow: 0 14px 34px rgba(15,23,42,.22);
+      background: #e2e8f0;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+    }
+    .nickname {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.75em;
+      margin-left: 8px;
+    }
+    .tagline {
+      margin-top: 6px;
+      color: var(--muted);
+      max-width: 76ch;
+      font-size: 17px;
+    }
+    .socials {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .icon {
+      width: 26px;
+      height: 26px;
+      display: inline-block;
+      vertical-align: middle;
+      fill: currentColor;
+    }
+    .pill-link {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.85);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: -40px auto 64px;
+      padding: 0 24px;
+    }
+    .section { margin-top: 24px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 12px 28px rgba(15,23,42,.08);
+    }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      letter-spacing: .3px;
+    }
+    .muted { color: var(--muted); }
+    .list { margin: 0; padding-left: 18px; }
+    .item-title { font-weight: 650; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: #eff6ff;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .grid { display: grid; gap: 16px; }
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: repeat(2,1fr); }
+      .grid-3 { grid-template-columns: repeat(3,1fr); }
+    }
+
+    .highlight {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: rgba(255,255,255,.72);
+    }
+    .highlight strong { display: block; margin-bottom: 4px; }
+    .highlight span { color: var(--muted); }
+
+    .exp-item, .project-item, .pub-item, .edu-item { margin-bottom: 18px; }
+    .exp-item:last-child, .project-item:last-child, .pub-item:last-child, .edu-item:last-child { margin-bottom: 0; }
+    .exp-header, .project-header, .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .exp-date, .project-date, .edu-date {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .exp-role, .project-role, .edu-role {
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .edu-detail {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .edu-detail .edu-role { margin-top: 0; }
+    .edu-specialization, .edu-ranking {
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .exp-desc, .project-desc, .pub-desc {
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .project-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: rgba(15,23,42,.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .tag {
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: #1e3a8a;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+
+    .course-list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin: 4px 0 0;
+    }
+    .course-list-grid ul { margin: 0; }
+
+    .course-details {
+      display: grid;
+      gap: 12px;
+    }
+    .course-details details {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.72);
+      padding: 0;
+      overflow: hidden;
+    }
+    .course-details summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 650;
+    }
+    .course-details summary::-webkit-details-marker { display: none; }
+    .course-details summary::after {
+      content: "+";
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .course-details details[open] summary::after { content: "−"; }
+    .course-details .course-content {
+      border-top: 1px solid var(--border);
+      padding: 12px 14px 14px;
+      color: var(--muted);
+    }
+    .course-details .course-content {
+      display: block !important;
+    }
+
+
+    .course-list-onecol {
+      display: block !important;
+      columns: unset !important;
+      column-count: unset !important;
+      column-width: unset !important;
+      column-gap: unset !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 4px 0 14px;
+      padding-left: 22px;
+    }
+    /* Must outrank .course-list-onecol { display:block !important } */
+    .course-list-onecol.lang-zh { display: none !important; }
+    .course-list-onecol li {
+      display: list-item !important;
+      width: auto !important;
+      float: none !important;
+      clear: both !important;
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+      margin: 2px 0;
+    }
+    .course-details .course-content {
+      display: block !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    .course-school {
+      margin: 0 0 6px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .sub-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 10px 0 16px;
+    }
+    .skill-lines p { margin: 6px 0; }
+    .skill-lines .skill-subline { padding-left: 18px; }
+
+    .anchor-offset {
+      position: relative;
+      top: -80px;
+      display: block;
+      height: 0;
+      visibility: hidden;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+      .course-list-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+          <span class="lang-sep">|</span>
+          <button type="button" class="lang-btn" data-lang-btn="zh">中</button>
+        </div>
+        <div class="brand">Boyu Shen</div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="#education"><span class="lang-en">Education</span><span class="lang-zh">教育</span></a>
+        <a href="#experience"><span class="lang-en">Experience</span><span class="lang-zh">经历</span></a>
+        <a href="#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a>
+        <a href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a>
+        <a href="#coursework"><span class="lang-en">Coursework</span><span class="lang-zh">课程</span></a>
+        <a href="#skills"><span class="lang-en">Skills</span><span class="lang-zh">技能</span></a>
+        <a href="#links"><span class="lang-en">Links</span><span class="lang-zh">链接</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" role="img" aria-label="Background image">
+    <div class="hero-content">
+      <div class="hero-row">
+        <img class="portrait" src="portrait_image.jpg" alt="Portrait of Boyu Shen" />
+        <div>
+          <h1><span class="lang-en">Boyu Shen <span class="nickname">(Ethan)</span></span><span class="lang-zh">申博宇</span></h1>
+          <p class="tagline lang-en">
+            M.S. student in Computer Science at Georgia Tech, specializing in Computing Systems, with research interests in AI/ML infrastructure and agentic serving systems.
+          </p>
+          <p class="tagline lang-zh">
+            佐治亚理工学院计算机科学硕士在读，主攻计算系统方向，主要研究兴趣为人工智能/机器学习基础设施与智能体服务系统。
+          </p>
+          <div class="socials" aria-label="Social links">
+            <a class="pill-link" href="https://www.linkedin.com/in/boyu-shen-bb381026a" target="_blank" rel="noopener"><span class="lang-en">LinkedIn</span><span class="lang-zh">领英</span></a>
+            <a class="pill-link" href="https://scholar.google.com/citations?hl=en&amp;user=KE-7g1cAAAAJ" target="_blank" rel="noopener"><span class="lang-en">Google Scholar</span><span class="lang-zh">谷歌学术</span></a>
+            <a class="pill-link" href="https://github.com/BoyuShen2004" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" role="main">
+    <section class="card section" aria-labelledby="about-title">
+      <div id="about" class="anchor-offset" aria-hidden="true"></div>
+      <h2 id="about-title" class="section-title"><span class="lang-en">About</span><span class="lang-zh">关于</span></h2>
+      <p class="lang-en">
+        I am currently an M.S. student in Computer Science at the Georgia Institute of Technology, specializing in Computing Systems. I previously earned a B.A. in Computer Science and Mathematics at Boston College.
+      </p>
+      <p class="lang-zh">
+        我目前是佐治亚理工学院计算机科学硕士在读生，硕士专业方向为计算系统；本科毕业于波士顿学院，修读计算机科学与数学双专业，获文学学士学位。
+      </p>
+      <p class="lang-en">
+        My primary research interests are AI/ML infrastructure and agentic serving systems, with a focus on efficient LLM inference and serving, resource and memory management, and distributed machine learning systems.
+      </p>
+      <p class="lang-zh">
+        我的主要研究兴趣是人工智能/机器学习基础设施与智能体服务系统，重点关注高效的大语言模型推理与服务、资源与内存管理，以及分布式机器学习系统。
+      </p>
+      <p class="lang-en">
+        My previous research experience includes computer vision, large-scale ML workflows, and AI agents for research automation. I am interested in how better systems for model serving and AI infrastructure can make machine learning more efficient and reliable in practice, and I welcome related research and internship opportunities.
+      </p>
+      <p class="lang-zh">
+        我此前的研究经历涵盖计算机视觉、大规模机器学习工作流，以及面向科研自动化的AI智能体。我希望了解更好的模型服务与AI基础设施如何让机器学习在实际应用中更高效、更可靠，也欢迎相关的研究与实习机会。
+      </p>
+    </section>
+
+    <section class="card section" aria-labelledby="edu-title">
+      <div id="education" class="anchor-offset" aria-hidden="true"></div>
+      <h2 id="edu-title" class="section-title"><span class="lang-en">Education</span><span class="lang-zh">教育经历</span></h2>
+      <div class="edu-item">
+        <div class="edu-header">
+          <span class="item-title"><span class="lang-en">Georgia Institute of Technology, College of Computing</span><span class="lang-zh">佐治亚理工学院计算学院</span></span>
+          <span class="edu-date"><span class="lang-en">August 2026 – May 2028</span><span class="lang-zh">2026年8月–2028年5月</span></span>
+        </div>
+        <div class="edu-detail">
+          <span class="edu-role"><span class="lang-en">M.S. in Computer Science</span><span class="lang-zh">计算机科学硕士</span></span>
+          <span class="edu-date"><span class="lang-en">Atlanta, GA</span><span class="lang-zh">美国佐治亚州亚特兰大</span></span>
+        </div>
+        <div class="edu-specialization"><span class="lang-en">Master's Specialization: Computing Systems</span><span class="lang-zh">硕士专业方向：计算系统</span></div>
+        <div class="edu-ranking lang-zh">（<a href="https://www.cc.gatech.edu/facts-and-rankings" target="_blank" rel="noopener">U.S. News 2026版计算机科学研究生项目全美第6</a>）</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-header">
+          <span class="item-title"><span class="lang-en">Boston College, Morrissey College of Arts and Sciences</span><span class="lang-zh">波士顿学院文理学院</span></span>
+          <span class="edu-date"><span class="lang-en">August 2022 – May 2026</span><span class="lang-zh">2022年8月–2026年5月</span></span>
+        </div>
+        <div class="edu-detail">
+          <span class="edu-role"><span class="lang-en">B.A. in Computer Science and Mathematics </span><span class="lang-zh">计算机科学与数学双专业文学学士</span></span>
+          <span class="edu-date"><span class="lang-en">Chestnut Hill, MA</span><span class="lang-zh">美国马萨诸塞州栗树山</span></span>
+        </div>
+        <div class="edu-ranking lang-zh">（<a href="https://www.bc.edu/content/bc-web/sites/bc-news/articles/2025/fall/u-s-news-rankings-for-2026.html" target="_blank" rel="noopener">U.S. News 2026版全美综合大学第36</a>）</div>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="exp-title">
+      <div id="experience" class="anchor-offset" aria-hidden="true"></div>
+      <h2 id="exp-title" class="section-title"><span class="lang-en">Experience</span><span class="lang-zh">研究与工作经历</span></h2>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="item-title"><span class="lang-en">Massachusetts Institute of Technology, McGovern Institute for Brain Research</span><span class="lang-zh">麻省理工学院麦戈文脑科学研究所</span></span>
+          <span class="exp-date"><span class="lang-en">September 2025 – June 2026</span><span class="lang-zh">2025年9月–2026年6月</span></span>
+        </div>
+        <div class="exp-role lang-en">Research Collaborator, <a href="https://synthneuro.org/" target="_blank" rel="noopener">Synthetic Neurobiology Group (Ed Boyden Lab)</a></div>
+        <div class="exp-role lang-zh">研究合作者，<a href="https://synthneuro.org/" target="_blank" rel="noopener">合成神经生物学组（Ed Boyden实验室）</a></div>
+        <div class="exp-desc lang-en">
+          Developed computer-vision pipelines for <em>C. elegans</em> behavioral video segmentation and skeletonization, producing body masks and centerlines for downstream posture, locomotion, and neural-activity analysis.
+        </div>
+        <div class="exp-desc lang-zh">
+          为<em>秀丽隐杆线虫</em>（C. elegans）的行为视频搭建了分割与骨架提取的计算机视觉流程，生成身体掩膜与中心线，为后续的姿态、运动及神经活动分析提供支持。
+        </div>
+        <div class="tags lang-en"><span class="tag">computer vision</span><span class="tag">pose estimation</span></div>
+        <div class="tags lang-zh"><span class="tag">计算机视觉</span><span class="tag">姿态估计</span></div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="item-title"><span class="lang-en">Boston College, Department of Computer Science</span><span class="lang-zh">波士顿学院计算机科学系</span></span>
+          <span class="exp-date"><span class="lang-en">May 2025 – August 2026</span><span class="lang-zh">2025年5月–2026年8月</span></span>
+        </div>
+        <div class="exp-role lang-en">Undergraduate Research Assistant, <a href="https://donglaiw.github.io/" target="_blank" rel="noopener">Donglai Wei Lab</a></div>
+        <div class="exp-role lang-zh">本科研究助理，<a href="https://donglaiw.github.io/" target="_blank" rel="noopener">魏东来实验室</a></div>
+        <div class="exp-desc lang-en">
+          Worked on deep-learning segmentation, scalable preprocessing/inference pipelines, and AI-assisted research tooling for large image datasets with Professor Donglai Wei, postdoctoral researcher Peng Liu, and lab collaborators.
+        </div>
+        <div class="exp-desc lang-zh">
+          与魏东来教授、博士后刘鹏及实验室同事合作，围绕大规模图像数据集开展了深度学习分割、可扩展的预处理与推理流程，以及人工智能辅助科研工具的开发。
+        </div>
+        <div class="tags lang-en"><span class="tag">deep learning</span><span class="tag">HPC workflows</span></div>
+        <div class="tags lang-zh"><span class="tag">深度学习</span><span class="tag">高性能计算工作流</span></div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="item-title"><span class="lang-en">Boston College, Department of Accounting</span><span class="lang-zh">波士顿学院会计系</span></span>
+          <span class="exp-date"><span class="lang-en">July 2024 – April 2025</span><span class="lang-zh">2024年7月–2025年4月</span></span>
+        </div>
+        <div class="exp-role lang-en">Research and Teaching Assistant</div>
+        <div class="exp-role lang-zh">研究助理兼助教</div>
+        <div class="exp-desc lang-en">Built applied machine-learning teaching materials and data/NLP workflows for reproducible classroom demonstrations and research support.</div>
+        <div class="exp-desc lang-zh">编写了应用机器学习相关的教学材料，并搭建数据处理与自然语言处理流程，用于可复现的课堂演示和科研支持。</div>
+      </div>
+
+    </section>
+
+    <section class="card section" aria-labelledby="projects-title">
+      <div id="projects" class="anchor-offset" aria-hidden="true"></div>
+      <h2 id="projects-title" class="section-title"><span class="lang-en">Selected Projects</span><span class="lang-zh">精选项目</span></h2>
+      <div class="grid grid-2">
+        <article class="project-item">
+          <img class="project-thumb" src="projects/mito-data-studio.jpg" alt="MitoCollab annotation interface showing SAM2-assisted labeling, 3D label view, and task management" loading="lazy" />
+          <div class="project-header">
+            <span class="item-title"><a href="https://github.com/BoyuShen2004/MitoCollab" target="_blank" rel="noopener"><span class="lang-en">MitoCollab</span><span class="lang-zh">MitoCollab（线粒体协同标注平台）</span></a></span>
+            <span class="project-date"><span class="lang-en">BC Wei Lab</span><span class="lang-zh">波士顿学院魏东来实验室</span></span>
+          </div>
+          <div class="project-desc lang-en">Full-stack research annotation platform for large-scale 3D mitochondria instance segmentation, supporting volume navigation, collaborative labeling, review, and export, with optional EfficientSAM- and SAM2-assisted annotation.</div>
+          <div class="project-desc lang-zh">面向大规模三维线粒体实例分割的全栈科研标注平台，支持体数据浏览、协同标注、审核与导出，并可选使用EfficientSAM与SAM2进行辅助标注。</div>
+          <div class="tags lang-en"><span class="tag">Django</span><span class="tag">React</span><span class="tag">SAM2</span></div>
+          <div class="tags lang-zh"><span class="tag">Django</span><span class="tag">React</span><span class="tag">SAM2</span></div>
+        </article>
+
+        <article class="project-item">
+          <img class="project-thumb" src="projects/seg-bio.jpg" alt="Research-agent architecture routing user messages through supervisor, training, and inference agents backed by a FAISS index" loading="lazy" />
+          <div class="project-header">
+            <span class="item-title"><span class="lang-en">AI Agents for Research Automation</span><span class="lang-zh">面向科研自动化的AI智能体</span></span>
+            <span class="project-date"><span class="lang-en">BC Wei Lab</span><span class="lang-zh">波士顿学院魏东来实验室</span></span>
+          </div>
+          <div class="project-desc lang-en">Prototype research-agent workflows that translate natural-language experiment requests into dataset setup, model configuration, inference, and result management.</div>
+          <div class="project-desc lang-zh">研究型智能体工作流原型，可将自然语言描述的实验需求，自动转化为数据集准备、模型配置、推理与结果管理。</div>
+          <div class="tags lang-en"><span class="tag">LLM agents</span><span class="tag">FAISS</span></div>
+          <div class="tags lang-zh"><span class="tag">大语言模型智能体</span><span class="tag">FAISS</span></div>
+        </article>
+
+        <article class="project-item">
+          <img class="project-thumb" src="projects/cellmap.jpg" alt="CellMap segmentation challenge: multi-class 3D organelle segmentation results" loading="lazy" />
+          <div class="project-header">
+            <span class="item-title"><a href="https://cellmapchallenge.janelia.org/leaderboard" target="_blank" rel="noopener"><span class="lang-en">CellMap Segmentation Challenge</span><span class="lang-zh">CellMap分割挑战赛</span></a></span>
+            <span class="project-date"><span class="lang-en">HHMI Janelia</span><span class="lang-zh">霍华德·休斯医学研究所</span></span>
+          </div>
+          <div class="project-desc lang-en">Contributed to BC Wei Lab's BC_CV first-place non-admin leaderboard submission for multi-class 3D segmentation.</div>
+          <div class="project-desc lang-zh">参与波士顿学院魏东来实验室（BC_CV）团队的方案，在多类别三维分割排行榜的非管理员组中取得第一名。</div>
+          <div class="tags lang-en"><span class="tag">3D segmentation</span></div>
+          <div class="tags lang-zh"><span class="tag">三维分割</span></div>
+        </article>
+
+        <article class="project-item">
+          <img class="project-thumb" src="projects/worm_skeletonization.png" alt="C. elegans body mask with extracted centerline and keypoints overlaid on a behavioral video frame" loading="lazy" />
+          <div class="project-header">
+            <span class="item-title"><span class="lang-en">C. elegans Video Segmentation and Skeletonization</span><span class="lang-zh">秀丽隐杆线虫视频分割与骨架提取</span></span>
+            <span class="project-date"><span class="lang-en">MIT Synthetic Neurobiology Group</span><span class="lang-zh">麻省理工学院合成神经生物学组</span></span>
+          </div>
+          <div class="project-desc lang-en">Computer-vision pipeline for extracting analysis-ready worm masks and centerlines from behavioral video frames.</div>
+          <div class="project-desc lang-zh">一套计算机视觉流程，从行为视频帧中提取可直接用于分析的线虫掩膜与中心线。</div>
+          <div class="tags lang-en"><span class="tag">video segmentation</span><span class="tag">skeletonization</span></div>
+          <div class="tags lang-zh"><span class="tag">视频分割</span><span class="tag">骨架提取</span></div>
+        </article>
+
+        <article class="project-item">
+          <img class="project-thumb" src="projects/mitoem2.jpg" alt="MitoEM 2.0 benchmark: 3D mitochondria instance segmentation across diverse EM datasets" loading="lazy" />
+          <div class="project-header">
+            <span class="item-title"><a href="https://doi.org/10.1038/s41597-026-07731-0" target="_blank" rel="noopener"><span class="lang-en">MitoEM 2.0 Benchmark</span><span class="lang-zh">MitoEM 2.0基准</span></a></span>
+            <span class="project-date"><span class="lang-en">BC Wei Lab</span><span class="lang-zh">波士顿学院魏东来实验室</span></span>
+          </div>
+          <div class="project-desc lang-en">Co-authored benchmark work on challenging 3D instance segmentation, model evaluation, and reproducible large-volume inference.</div>
+          <div class="project-desc lang-zh">参与合著的基准研究，聚焦高难度的三维实例分割、模型评测以及可复现的大规模推理。</div>
+          <div class="tags lang-en"><span class="tag">3D instance segmentation</span><span class="tag">large-volume inference</span></div>
+          <div class="tags lang-zh"><span class="tag">三维实例分割</span><span class="tag">大体量推理</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="pubs-title">
+      <div id="publications" class="anchor-offset" aria-hidden="true"></div>
+      <h2 id="pubs-title" class="section-title"><span class="lang-en">Publications</span><span class="lang-zh">论文发表</span></h2>
+      <div class="pub-item">
+        <div class="item-title">MitoEM 2.0: A Benchmark for Challenging 3D Mitochondria Instance Segmentation from EM Images</div>
+        <div class="pub-desc">
+          Peng Liu, <strong>Boyu Shen</strong>, Liyuan Liu, Qiong Wang, Shulin Zhang, Abhishek Bhardwaj, Ignacio Arganda-Carreras, Kedar Narayan, and Donglai Wei.
+          <em>Scientific Data</em> 13, 1647 (2026).
+          <a href="https://doi.org/10.1038/s41597-026-07731-0" target="_blank" rel="noopener">DOI</a> ·
+          <a href="https://github.com/pliu-ai/MitoEM2.0" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="coursework-title">
+      <div id="coursework" class="anchor-offset" aria-hidden="true"></div>
+      <h2 id="coursework-title" class="section-title"><span class="lang-en">Selected Coursework</span><span class="lang-zh">精选课程</span></h2>
+      <div class="course-details">
+        <details>
+          <summary><span class="lang-en">Computer Science</span><span class="lang-zh">计算机科学</span></summary>
+          <div class="course-content">
+            <p class="course-school">Georgia Institute of Technology</p>
+            <ul class="list course-list-onecol">
+              <li>CS 6210 Advanced Operating Systems</li>
+              <li>CSE 6220 High Performance Computing</li>
+              <li>CS 6222 Machine Learning Systems</li>
+              <li>CS 6476 Computer Vision</li>
+              <li>CS 7295 GPU Hardware and Software</li>
+              <li>CS 7641 Machine Learning</li>
+              <li>CS 7652 Large Language Models</li>
+            </ul>
+
+            <p class="course-school">Boston College</p>
+            <ul class="list course-list-onecol">
+              <li>CSCI 1101 Computer Science I (Programming in Python)</li>
+              <li>CSCI 1102 Computer Science II (Data Structures and Algorithms in Java)</li>
+              <li>CSCI 2271 Computer Systems</li>
+              <li>CSCI 2272 Computer Organization and Lab</li>
+              <li>CSCI 2291 Data Science: Methods and Applications</li>
+              <li>CSCI 3354 Databases</li>
+              <li>CSCI 3356 Software Engineering</li>
+              <li>CSCI 3370 Deep Learning</li>
+              <li>CSCI 3383 Algorithms</li>
+              <li>CSCI 3384 / MATH 4316 Computability and Computational Complexity</li>
+              <li>CSCI 3388 Generative AI: Mathematics and Applications</li>
+              <li>CSCI 3397 Biomedical Image Analysis</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="lang-en">Mathematics</span><span class="lang-zh">数学</span></summary>
+          <div class="course-content">
+            <p class="course-school">Boston College</p>
+            <ul class="list course-list-onecol">
+              <li>MATH 2202 Multivariable Calculus</li>
+              <li>MATH 2210 Linear Algebra</li>
+              <li>MATH 2216 Introduction to Abstract Mathematics</li>
+              <li>MATH 2250 Mathematical Foundations of Data Science</li>
+              <li>MATH 3310 Introduction to Abstract Algebra</li>
+              <li>MATH 3320 Introduction to Analysis</li>
+              <li>MATH 4316 / CSCI 3384 Computability and Computational Complexity</li>
+              <li>MATH 4410 Differential Equations</li>
+              <li>MATH 4426 Probability</li>
+              <li>MATH 4427 Mathematical Statistics</li>
+              <li>MATH 4430 Number Theory</li>
+              <li>MATH 4445 Combinatorics (and Graph Theory)</li>
+              <li>MATH 4465 Advanced Data Analysis</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="skills-title">
+      <div id="skills" class="anchor-offset" aria-hidden="true"></div>
+      <h2 id="skills-title" class="section-title"><span class="lang-en">Skills</span><span class="lang-zh">技能</span></h2>
+      <hr class="sub-divider" />
+      <div class="skill-lines muted lang-en">
+        <p><span class="item-title">Machine Learning &amp; AI:</span> PyTorch, LLM agents, experiment automation</p>
+        <p><span class="item-title">LLM Serving &amp; Inference:</span> vLLM, KV-cache profiling, model residency, inference benchmarking</p>
+        <p><span class="item-title">ML Systems &amp; Infrastructure:</span> Linux, Docker, SLURM, FAISS, GPU/HPC cluster workflows, distributed inference, reproducible data pipelines</p>
+        <p><span class="item-title">Computer Vision</span></p>
+        <p class="skill-subline"><span class="item-title">Tools &amp; Models:</span> OpenCV, PyTorch Connectomics, nnU-Net v2, EfficientSAM, SAM2</p>
+        <p class="skill-subline"><span class="item-title">Segmentation:</span> semantic segmentation, instance segmentation, 3D segmentation, video segmentation</p>
+        <p class="skill-subline"><span class="item-title">Shape &amp; Motion Analysis:</span> skeletonization, centerline extraction</p>
+        <p class="skill-subline"><span class="item-title">Registration &amp; Evaluation:</span> image registration, model benchmarking</p>
+        <p class="skill-subline"><span class="item-title">Bioimage Tools &amp; Formats:</span> Napari, ITK-SNAP, Neuroglancer, Cellable, TIFF / Zarr / NIfTI workflows</p>
+        <p><span class="item-title">Programming Languages:</span> Python, C, Bash, SQL, Java, R</p>
+        <p><span class="item-title">Data &amp; Numerical Computing:</span> NumPy, Pandas, Power BI, Tableau, Power Automate</p>
+        <p><span class="item-title">Software &amp; Web Development:</span> Git, Django, React, PostgreSQL</p>
+      </div>
+      <div class="skill-lines muted lang-zh">
+        <p><span class="item-title">机器学习与人工智能：</span>PyTorch、大语言模型智能体、实验自动化</p>
+        <p><span class="item-title">大语言模型服务与推理：</span>vLLM、KV缓存分析、模型驻留、推理基准测试</p>
+        <p><span class="item-title">机器学习系统与基础设施：</span>Linux、Docker、SLURM、FAISS、GPU/HPC集群工作流、分布式推理、可复现数据流程</p>
+        <p><span class="item-title">计算机视觉</span></p>
+        <p class="skill-subline"><span class="item-title">工具与模型：</span>OpenCV、PyTorch Connectomics、nnU-Net v2、EfficientSAM、SAM2</p>
+        <p class="skill-subline"><span class="item-title">分割任务：</span>语义分割、实例分割、三维分割、视频分割</p>
+        <p class="skill-subline"><span class="item-title">形态与运动分析：</span>骨架提取、中心线提取</p>
+        <p class="skill-subline"><span class="item-title">配准与评测：</span>图像配准、模型基准测试</p>
+        <p class="skill-subline"><span class="item-title">生物图像工具与格式：</span>Napari、ITK-SNAP、Neuroglancer、Cellable、TIFF/Zarr/NIfTI工作流</p>
+        <p><span class="item-title">编程语言：</span>Python、C、Bash、SQL、Java、R</p>
+        <p><span class="item-title">数据与数值计算：</span>NumPy、Pandas、Power BI、Tableau、Power Automate</p>
+        <p><span class="item-title">软件与网络开发：</span>Git、Django、React、PostgreSQL</p>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="links-title">
+      <div id="links" class="anchor-offset" aria-hidden="true"></div>
+      <h2 id="links-title" class="section-title"><span class="lang-en">Links</span><span class="lang-zh">链接</span></h2>
+      <p class="lang-en">
+        Find me on
+        <a href="https://www.linkedin.com/in/boyu-shen-bb381026a" target="_blank" rel="noopener">LinkedIn</a>,
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=KE-7g1cAAAAJ" target="_blank" rel="noopener">Google Scholar</a>,
+        and <a href="https://github.com/BoyuShen2004" target="_blank" rel="noopener">GitHub</a>.
+        You can also reach me at bshen49 [at] gatech [dot] edu.
+      </p>
+      <p class="lang-zh">欢迎在<a href="https://www.linkedin.com/in/boyu-shen-bb381026a" target="_blank" rel="noopener">领英</a>、<a href="https://scholar.google.com/citations?hl=en&amp;user=KE-7g1cAAAAJ" target="_blank" rel="noopener">谷歌学术</a>和<a href="https://github.com/BoyuShen2004" target="_blank" rel="noopener">GitHub</a>上找到我，也可以通过邮箱bshen49 [at] gatech [dot] edu与我联系。</p>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <p class="lang-en">© 2026 Boyu Shen. All rights reserved.</p>
+    <p class="lang-zh">©2026 申博宇。保留所有权利。</p>
+  </footer>
+
+  <script>
+    // Chinese UI temporarily disabled; keep page locked to English.
+    document.documentElement.setAttribute('data-lang', 'en');
+    document.documentElement.setAttribute('lang', 'en');
+  </script>
+
+</body>
+</html>
